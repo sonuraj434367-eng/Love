@@ -936,14 +936,14 @@
                     </button>
                 </div>
                 <div class="status-toast" id="editorStatusMsg"></div>
-            </div>
+            <div id="liveSyncDiag" style="margin-top: 8px; font-size: 11px; color: rgba(255,255,255,0.65); line-height: 1.4;"></div>
         </div>
     </div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // Secret UID set by Saroj
         const SECRET_ADMIN_UID = 'srjkumar7546';
@@ -1059,6 +1059,46 @@
         let auth = null;
         let currentUser = null;
         let profileDocRef = null;
+        let cloudReady = false;
+        let cloudInitError = '';
+        let isLivePublishedOnCloud = false;
+
+        function hasLiveInternetConnection() {
+            return typeof navigator === 'undefined' || navigator.onLine !== false;
+        }
+
+        async function verifyRealInternetReachability() {
+            if (!hasLiveInternetConnection()) return false;
+            try {
+                const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const timeoutId = controller ? setTimeout(() => controller.abort(), 3500) : null;
+                const resp = await fetch('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js', {
+                    method: 'HEAD',
+                    mode: 'no-cors',
+                    cache: 'no-store',
+                    signal: controller ? controller.signal : undefined
+                });
+                if (timeoutId) clearTimeout(timeoutId);
+                return Boolean(resp);
+            } catch (_) {
+                return false;
+            }
+        }
+
+        function renderSyncDiag() {
+            const diagEl = document.getElementById('liveSyncDiag');
+            if (!diagEl) return;
+            const host = window.location.hostname || 'local';
+            const online = hasLiveInternetConnection();
+            const modeText = (cloudReady && online)
+                ? (isLivePublishedOnCloud
+                    ? 'Cloud Sync: Live on Internet (Visitors receive updates)'
+                    : 'Cloud Sync: Ready (Waiting for live publish)')
+                : (!online
+                    ? 'Cloud Sync: No Internet Connection (Not live)'
+                    : `Cloud Sync: Not Live on ${host} (${cloudInitError || 'No Firebase cloud config'})`);
+            diagEl.textContent = modeText;
+        }
 
         if (broadcastChannel) {
             broadcastChannel.onmessage = (ev) => {
@@ -1091,6 +1131,9 @@
         async function initCloudSync() {
             try {
                 if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                    cloudReady = false;
+                    cloudInitError = 'Static hosting without Firebase config';
+                    renderSyncDiag();
                     applyConfigToUI();
                     return;
                 }
@@ -1108,10 +1151,18 @@
                     currentUser = cred.user;
                 }
 
-                if (!currentUser) return;
+                if (!currentUser) {
+                    cloudReady = false;
+                    cloudInitError = 'Auth user missing';
+                    renderSyncDiag();
+                    return;
+                }
 
                 // Public shared configuration document so all visitors see Saroj's updates immediately
                 profileDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'winter_card_config', 'main');
+                cloudReady = hasLiveInternetConnection();
+                cloudInitError = cloudReady ? '' : 'Offline';
+                renderSyncDiag();
 
                 onSnapshot(profileDocRef, (snap) => {
                     if (snap.exists()) {
@@ -1123,6 +1174,9 @@
                             draftConfig = JSON.parse(JSON.stringify(CONFIG));
                             saveLocalConfig(CONFIG);
                         }
+                        if ((cloudData.updatedAt || 0) > 0) {
+                            isLivePublishedOnCloud = true;
+                        }
 
                         // Recognize owner if same authenticated cloud user returns or device already unlocked
                         if (
@@ -1133,13 +1187,22 @@
                             try { localStorage.setItem('winter_admin_unlocked', '1'); } catch (_) {}
                         }
                     }
+                    renderSyncDiag();
                     applyConfigToUI();
                 }, (error) => {
                     console.warn('Cloud sync listener warning:', error);
+                    cloudReady = false;
+                    isLivePublishedOnCloud = false;
+                    cloudInitError = error && error.code ? error.code : 'Listener blocked';
+                    renderSyncDiag();
                     applyConfigToUI();
                 });
             } catch (err) {
                 console.warn('Cloud init fallback to local defaults:', err);
+                cloudReady = false;
+                isLivePublishedOnCloud = false;
+                cloudInitError = err && err.message ? err.message.slice(0, 60) : 'Init failed';
+                renderSyncDiag();
                 applyConfigToUI();
             }
         }
@@ -1206,6 +1269,7 @@
                 visitorView.style.display = 'none';
                 editorView.style.display = 'block';
                 populateEditorForm();
+                renderSyncDiag();
             } else {
                 visitorView.style.display = 'block';
                 editorView.style.display = 'none';
@@ -1538,26 +1602,75 @@
             notifyOtherTabs(CONFIG);
             applyConfigToUI();
 
-            if (!db || !profileDocRef || !currentUser) {
+            // Never show upload/publish success until confirmed live over internet on cloud database
+            if (!hasLiveInternetConnection()) {
+                isLivePublishedOnCloud = false;
                 statusEl.textContent = savedLocally
-                    ? 'Published live & saved locally ✓'
-                    : 'Published live in session (media size large for browser storage)';
+                    ? 'Not live on internet: No network connection (Saved only on this device).'
+                    : 'Not live on internet: No network connection.';
+                renderSyncDiag();
+                return;
+            }
+
+            if (!cloudReady || !db || !profileDocRef || !currentUser) {
+                isLivePublishedOnCloud = false;
+                statusEl.textContent = savedLocally
+                    ? 'Not live on internet: Cloud backend is not connected on this host (Saved only on this device).'
+                    : 'Not live on internet: Cloud backend is not connected.';
+                renderSyncDiag();
                 return;
             }
 
             saveBtn.disabled = true;
-            statusEl.textContent = 'Publishing live for everyone...';
+            statusEl.textContent = 'Uploading to internet... Not live yet.';
 
             try {
-                await setDoc(profileDocRef, {
+                const onlineReachable = await verifyRealInternetReachability();
+                if (!onlineReachable) {
+                    throw new Error('No real internet reachability');
+                }
+
+                const publishStamp = Date.now();
+                const payloadToPublish = {
                     ...CONFIG,
+                    updatedAt: publishStamp,
                     adminClaimed: true,
                     ownerAuthUid: currentUser.uid
-                }, { merge: true });
-                statusEl.textContent = 'Published Live! Everyone will now see your updated songs & photos ✓';
+                };
+
+                await setDoc(profileDocRef, payloadToPublish, { merge: true });
+
+                const stillOnline = await verifyRealInternetReachability();
+                if (!stillOnline) {
+                    throw new Error('Internet dropped before verification');
+                }
+
+                const verifiedSnap = await getDoc(profileDocRef);
+                const verifiedData = verifiedSnap && verifiedSnap.exists() ? verifiedSnap.data() : null;
+                if (!verifiedData || Number(verifiedData.updatedAt || 0) < publishStamp) {
+                    throw new Error('Cloud readback mismatch');
+                }
+
+                CONFIG = normalizeConfig({
+                    ...payloadToPublish,
+                    ...verifiedData,
+                    updatedAt: Math.max(publishStamp, Number(verifiedData.updatedAt || 0))
+                });
+                saveLocalConfig(CONFIG);
+                notifyOtherTabs(CONFIG);
+                applyConfigToUI();
+
+                isLivePublishedOnCloud = true;
+                statusEl.textContent = 'Live on Internet ✓ Verified on cloud.';
+                renderSyncDiag();
             } catch (err) {
                 console.error('Cloud save error:', err);
-                statusEl.textContent = 'Cloud size limit hit—try a shorter video clip or smaller photo.';
+                isLivePublishedOnCloud = false;
+                const msg = (err && err.message && err.message.includes('exceeds the maximum allowed size'))
+                    ? 'Not live: Cloud 1MB limit hit—choose a shorter video or smaller photo.'
+                    : 'Not live: Internet/cloud verification failed—changes are not live yet.';
+                statusEl.textContent = msg;
+                renderSyncDiag();
             } finally {
                 saveBtn.disabled = false;
             }
