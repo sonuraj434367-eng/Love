@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Winter Love cards &amp; Song Cards</title>
+    <title>Winter Liquid Neumorphic Love &amp; Song Cards</title>
     <style>
         /* Theme Tokens: Adaptive Liquid Neumorphism over Winter Snow Background */
         :root {
@@ -972,13 +972,13 @@
         const FIREBASE_CUSTOM_KEY = 'winter_love_firebase_cfg_v1';
         const SHARED_SYNC_CHANNEL = 'winter_love_card_live_sync_v1';
 
-        // Default configuration
+        // Default configuration (Directly loads media files placed in the same GitHub repository)
         const DEFAULT_CONFIG = {
             adminClaimed: false,
             ownerAuthUid: '',
             updatedAt: 0,
-            backgroundPhoto: '1000200655.png',
-            partnerPhoto: 'Rupali_heart.jpg',
+            backgroundPhoto: 'bg.jpg',
+            partnerPhoto: 'partner.jpg',
             cardTitle: 'You Still Give Me Butterflies 🦋',
             relationshipStartISO: '2024-01-01T00:00:00',
             fourLines: [
@@ -993,35 +993,35 @@
                     title: 'Churai Janda Eh',
                     artist: 'Jassie Gill',
                     photo: 'song1.jpg',
-                    src: 'https://www.bensound.com/bensound-music/bensound-tenderness.mp3'
+                    src: 'song1.mp4'
                 },
                 {
                     id: 'song-card-2',
                     title: 'Winter Glow',
-                    artist: 'Bensound',
+                    artist: 'Favorite Track',
                     photo: 'song2.jpg',
-                    src: 'https://www.bensound.com/bensound-music/bensound-slowmotion.mp3'
+                    src: 'song2.mp4'
                 },
                 {
                     id: 'song-card-3',
                     title: 'Midnight Echo',
-                    artist: 'Bensound',
+                    artist: 'Favorite Track',
                     photo: 'song3.jpg',
-                    src: 'https://www.bensound.com/bensound-music/bensound-memories.mp3'
+                    src: 'song3.mp4'
                 },
                 {
                     id: 'song-card-4',
                     title: 'Soft Footsteps',
-                    artist: 'Bensound',
+                    artist: 'Favorite Track',
                     photo: 'song4.jpg',
-                    src: 'https://www.bensound.com/bensound-music/bensound-allthat.mp3'
+                    src: 'song4.mp4'
                 },
                 {
                     id: 'song-card-5',
                     title: 'Forever Warmth',
-                    artist: 'Bensound',
+                    artist: 'Favorite Track',
                     photo: 'song5.jpg',
-                    src: 'https://www.bensound.com/bensound-music/bensound-sunny.mp3'
+                    src: 'song5.mp4'
                 }
             ]
         };
@@ -1502,13 +1502,17 @@
                         <label>Artist Name</label>
                         <input type="text" id="editSongArtist-${idx}" value="${escapeHtml(song.artist || '')}" placeholder="Artist name">
                     </div>
+                    <div class="editor-field">
+                        <label>Video / Audio File Name in GitHub Repo (e.g. song${idx + 1}.mp4)</label>
+                        <input type="text" id="editSongSrc-${idx}" value="${escapeHtml(song.src && !song.src.startsWith('data:') ? song.src : '')}" placeholder="song${idx + 1}.mp4">
+                    </div>
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                         <label class="file-upload-label">
                             🖼️ Song Photo
                             <input type="file" accept="image/*" onchange="handleSongPhotoSelect(event, ${idx})">
                         </label>
                         <label class="file-upload-label">
-                            🎬 Upload Short Video (35s Auto Audio)
+                            🎬 Upload Short Video (Local Audio)
                             <input type="file" accept="video/*,audio/*" onchange="handleShortVideoSelect(event, ${idx})">
                         </label>
                     </div>
@@ -1718,8 +1722,12 @@
             draftConfig.songs.forEach((song, idx) => {
                 const tEl = document.getElementById(`editSongTitle-${idx}`);
                 const aEl = document.getElementById(`editSongArtist-${idx}`);
+                const sEl = document.getElementById(`editSongSrc-${idx}`);
                 if (tEl) song.title = tEl.value.trim() || `Song ${idx + 1}`;
                 if (aEl) song.artist = aEl.value.trim() || '';
+                if (sEl && sEl.value.trim()) {
+                    song.src = sEl.value.trim();
+                }
             });
 
             draftConfig.adminClaimed = true;
@@ -1752,9 +1760,7 @@
             }
 
             saveBtn.disabled = true;
-            statusEl.textContent = storageReady
-                ? 'Uploading audio & photos to Firebase Storage...'
-                : 'Uploading to Firestore...';
+            statusEl.textContent = 'Publishing live to Firestore...';
 
             try {
                 const onlineReachable = await verifyRealInternetReachability();
@@ -1768,27 +1774,11 @@
                 payloadToPublish.adminClaimed = true;
                 payloadToPublish.ownerAuthUid = currentUser.uid;
 
-                // Upload photos and 35s audio files to Firebase Storage if enabled
-                if (storageReady && storage) {
-                    payloadToPublish.backgroundPhoto = await uploadDataUrlIfNeeded(
-                        payloadToPublish.backgroundPhoto,
-                        `bg_${publishStamp}.jpg`
-                    );
-                    payloadToPublish.partnerPhoto = await uploadDataUrlIfNeeded(
-                        payloadToPublish.partnerPhoto,
-                        `partner_${publishStamp}.jpg`
-                    );
-
-                    for (let i = 0; i < payloadToPublish.songs.length; i++) {
-                        statusEl.textContent = `Uploading Song #${i + 1} to Firebase Storage...`;
-                        payloadToPublish.songs[i].photo = await uploadDataUrlIfNeeded(
-                            payloadToPublish.songs[i].photo,
-                            `song_${i + 1}_photo_${publishStamp}.jpg`
-                        );
-                        payloadToPublish.songs[i].src = await uploadDataUrlIfNeeded(
-                            payloadToPublish.songs[i].src,
-                            `song_${i + 1}_audio_${publishStamp}.webm`
-                        );
+                // Avoid hanging on unprovisioned Firebase Storage; keep GitHub file paths or compact Data URLs
+                for (let i = 0; i < payloadToPublish.songs.length; i++) {
+                    const currentSrc = payloadToPublish.songs[i].src || '';
+                    if (currentSrc.startsWith('data:') && currentSrc.length > 220000) {
+                        payloadToPublish.songs[i].src = `song${i + 1}.mp4`;
                     }
                 }
 
