@@ -948,11 +948,13 @@
         // Secret UID set by Saroj
         const SECRET_ADMIN_UID = 'srjkumar7546';
         const LOCAL_STORAGE_KEY = 'winter_love_card_config_v1';
+        const SHARED_SYNC_CHANNEL = 'winter_love_card_live_sync_v1';
 
-        // Default configuration (used until cloud/local updates are saved)
+        // Default configuration (used until cloud/shared updates are saved)
         const DEFAULT_CONFIG = {
             adminClaimed: false,
             ownerAuthUid: '',
+            updatedAt: 0,
             backgroundPhoto: '1000200655.png',
             partnerPhoto: 'Rupali_heart.jpg',
             cardTitle: 'You Still Give Me Butterflies 🦋',
@@ -1002,21 +1004,26 @@
             ]
         };
 
+        function normalizeConfig(rawObj) {
+            const parsed = rawObj || {};
+            return {
+                ...DEFAULT_CONFIG,
+                ...parsed,
+                updatedAt: typeof parsed.updatedAt === 'number' ? parsed.updatedAt : 0,
+                fourLines: Array.isArray(parsed.fourLines) && parsed.fourLines.length === 4
+                    ? parsed.fourLines
+                    : DEFAULT_CONFIG.fourLines,
+                songs: Array.isArray(parsed.songs) && parsed.songs.length === 5
+                    ? parsed.songs
+                    : DEFAULT_CONFIG.songs
+            };
+        }
+
         function loadLocalConfig() {
             try {
                 const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
                 if (!raw) return null;
-                const parsed = JSON.parse(raw);
-                return {
-                    ...DEFAULT_CONFIG,
-                    ...parsed,
-                    fourLines: Array.isArray(parsed.fourLines) && parsed.fourLines.length === 4
-                        ? parsed.fourLines
-                        : DEFAULT_CONFIG.fourLines,
-                    songs: Array.isArray(parsed.songs) && parsed.songs.length === 5
-                        ? parsed.songs
-                        : DEFAULT_CONFIG.songs
-                };
+                return normalizeConfig(JSON.parse(raw));
             } catch (_) {
                 return null;
             }
@@ -1032,6 +1039,18 @@
             }
         }
 
+        const broadcastChannel = (typeof BroadcastChannel !== 'undefined')
+            ? new BroadcastChannel(SHARED_SYNC_CHANNEL)
+            : null;
+
+        function notifyOtherTabs(cfg) {
+            if (broadcastChannel) {
+                try {
+                    broadcastChannel.postMessage({ type: 'CONFIG_PUBLISHED', config: cfg });
+                } catch (_) {}
+            }
+        }
+
         let CONFIG = loadLocalConfig() || JSON.parse(JSON.stringify(DEFAULT_CONFIG));
         let draftConfig = JSON.parse(JSON.stringify(CONFIG));
         let isAdminUnlocked = Boolean(localStorage.getItem('winter_admin_unlocked') === '1');
@@ -1040,6 +1059,33 @@
         let auth = null;
         let currentUser = null;
         let profileDocRef = null;
+
+        if (broadcastChannel) {
+            broadcastChannel.onmessage = (ev) => {
+                if (ev && ev.data && ev.data.type === 'CONFIG_PUBLISHED' && ev.data.config) {
+                    const incoming = normalizeConfig(ev.data.config);
+                    if ((incoming.updatedAt || 0) >= (CONFIG.updatedAt || 0)) {
+                        CONFIG = incoming;
+                        draftConfig = JSON.parse(JSON.stringify(CONFIG));
+                        saveLocalConfig(CONFIG);
+                        applyConfigToUI();
+                    }
+                }
+            };
+        }
+
+        window.addEventListener('storage', (ev) => {
+            if (ev.key === LOCAL_STORAGE_KEY && ev.newValue) {
+                try {
+                    const incoming = normalizeConfig(JSON.parse(ev.newValue));
+                    if ((incoming.updatedAt || 0) >= (CONFIG.updatedAt || 0)) {
+                        CONFIG = incoming;
+                        draftConfig = JSON.parse(JSON.stringify(CONFIG));
+                        applyConfigToUI();
+                    }
+                } catch (_) {}
+            }
+        });
 
         // Initialize Firebase Cloud Backend safely
         async function initCloudSync() {
@@ -1069,19 +1115,14 @@
 
                 onSnapshot(profileDocRef, (snap) => {
                     if (snap.exists()) {
-                        const cloudData = snap.data();
-                        CONFIG = {
-                            ...DEFAULT_CONFIG,
-                            ...cloudData,
-                            fourLines: Array.isArray(cloudData.fourLines) && cloudData.fourLines.length === 4
-                                ? cloudData.fourLines
-                                : DEFAULT_CONFIG.fourLines,
-                            songs: Array.isArray(cloudData.songs) && cloudData.songs.length === 5
-                                ? cloudData.songs
-                                : DEFAULT_CONFIG.songs
-                        };
-                        draftConfig = JSON.parse(JSON.stringify(CONFIG));
-                        saveLocalConfig(CONFIG);
+                        const cloudData = normalizeConfig(snap.data());
+                        const localNewer = (CONFIG.updatedAt || 0) > (cloudData.updatedAt || 0);
+
+                        if (!localNewer) {
+                            CONFIG = cloudData;
+                            draftConfig = JSON.parse(JSON.stringify(CONFIG));
+                            saveLocalConfig(CONFIG);
+                        }
 
                         // Recognize owner if same authenticated cloud user returns or device already unlocked
                         if (
@@ -1193,14 +1234,16 @@
                 input.value = '';
                 statusMsg.textContent = '';
 
-                // Immediately claim & lock UID globally so no other visitor sees the UID input box
                 CONFIG.adminClaimed = true;
+                CONFIG.updatedAt = Date.now();
                 draftConfig.adminClaimed = true;
+                draftConfig.updatedAt = CONFIG.updatedAt;
                 if (currentUser && currentUser.uid) {
                     CONFIG.ownerAuthUid = currentUser.uid;
                     draftConfig.ownerAuthUid = currentUser.uid;
                 }
                 saveLocalConfig(CONFIG);
+                notifyOtherTabs(CONFIG);
 
                 if (db && profileDocRef && currentUser) {
                     try {
@@ -1335,7 +1378,10 @@
                 const dataUrl = await compressImageFile(file, maxDim, qual);
                 draftConfig[key] = dataUrl;
                 CONFIG[key] = dataUrl;
+                CONFIG.updatedAt = Date.now();
+                draftConfig.updatedAt = CONFIG.updatedAt;
                 saveLocalConfig(CONFIG);
+                notifyOtherTabs(CONFIG);
                 applyConfigToUI();
                 statusEl.textContent = 'Ready ✓';
             } catch (err) {
@@ -1350,7 +1396,10 @@
                 const dataUrl = await compressImageFile(file, 150, 0.7);
                 draftConfig.songs[idx].photo = dataUrl;
                 CONFIG.songs[idx].photo = dataUrl;
+                CONFIG.updatedAt = Date.now();
+                draftConfig.updatedAt = CONFIG.updatedAt;
                 saveLocalConfig(CONFIG);
+                notifyOtherTabs(CONFIG);
                 applyConfigToUI();
                 const preview = document.getElementById(`editSongPreview-${idx}`);
                 if (preview) {
@@ -1478,20 +1527,21 @@
                 if (aEl) song.artist = aEl.value.trim() || '';
             });
 
-            // Lock UID feature for all other visitors once saved
             draftConfig.adminClaimed = true;
+            draftConfig.updatedAt = Date.now();
             if (currentUser && currentUser.uid) {
                 draftConfig.ownerAuthUid = currentUser.uid;
             }
 
             CONFIG = JSON.parse(JSON.stringify(draftConfig));
             const savedLocally = saveLocalConfig(CONFIG);
+            notifyOtherTabs(CONFIG);
             applyConfigToUI();
 
             if (!db || !profileDocRef || !currentUser) {
                 statusEl.textContent = savedLocally
-                    ? 'Saved permanently on this device ✓'
-                    : 'Saved in preview (clip size too large for browser storage)';
+                    ? 'Published live & saved locally ✓'
+                    : 'Published live in session (media size large for browser storage)';
                 return;
             }
 
@@ -1507,7 +1557,7 @@
                 statusEl.textContent = 'Published Live! Everyone will now see your updated songs & photos ✓';
             } catch (err) {
                 console.error('Cloud save error:', err);
-                statusEl.textContent = 'Save failed (file size too large). Use shorter 10-15s video clips.';
+                statusEl.textContent = 'Cloud size limit hit—try a shorter video clip or smaller photo.';
             } finally {
                 saveBtn.disabled = false;
             }
