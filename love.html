@@ -8,11 +8,10 @@
         /* Theme Tokens: Adaptive Liquid Neumorphism over Winter Snow Background */
         :root {
             --bg-base: #0b1628;
-            --bg-gradient: radial-gradient(circle at 20% 20%, #162e52 0%, #0b1628 55%, #050b16 100%);
-            --bg-overlay-top: rgba(6, 15, 32, 0.14);
-            --bg-overlay-bottom: rgba(6, 15, 32, 0.32);
-            --neu-surface: rgba(255, 255, 255, 0.06);
-            --neu-surface-strong: rgba(255, 255, 255, 0.10);
+            --bg-overlay-top: rgba(6, 15, 32, 0.12);
+            --bg-overlay-bottom: rgba(6, 15, 32, 0.28);
+            --neu-surface: rgba(255, 255, 255, 0.05);
+            --neu-surface-strong: rgba(255, 255, 255, 0.08);
             --neu-border: rgba(255, 255, 255, 0.34);
             --neu-shadow-dark: rgba(4, 10, 22, 0.55);
             --neu-shadow-light: rgba(255, 255, 255, 0.22);
@@ -25,16 +24,15 @@
         @media (prefers-color-scheme: light) {
             :root {
                 --bg-base: #dcecf8;
-                --bg-gradient: radial-gradient(circle at 20% 20%, #eef7ff 0%, #d4e8f7 55%, #b9d7ee 100%);
                 --bg-overlay-top: rgba(235, 246, 255, 0.08);
                 --bg-overlay-bottom: rgba(180, 212, 238, 0.18);
-                --neu-surface: rgba(255, 255, 255, 0.18);
-                --neu-surface-strong: rgba(255, 255, 255, 0.28);
-                --neu-border: rgba(255, 255, 255, 0.68);
+                --neu-surface: rgba(255, 255, 255, 0.06);
+                --neu-surface-strong: rgba(255, 255, 255, 0.10);
+                --neu-border: rgba(255, 255, 255, 0.65);
                 --neu-shadow-dark: rgba(112, 145, 178, 0.30);
                 --neu-shadow-light: rgba(255, 255, 255, 0.85);
                 --text-primary: #10243e;
-                --text-secondary: rgba(16, 36, 62, 0.82);
+                --text-secondary: rgba(16, 36, 62, 0.80);
                 --accent-frost: #1c6ea4;
                 --accent-glow: rgba(92, 182, 235, 0.35);
             }
@@ -47,7 +45,6 @@
         body {
             margin: 0;
             background-color: var(--bg-base);
-            background-image: var(--bg-gradient);
             overflow-x: hidden;
             overflow-y: auto;
             min-height: 100vh;
@@ -63,11 +60,10 @@
             perspective: 1000px;
         }
 
-        /* Background snow photo layer with built-in gradient fallback */
+        /* Background snow photo layer */
         .bg-snow-photo {
             position: fixed;
             inset: 0;
-            background-image: var(--bg-gradient);
             background-position: center center;
             background-size: cover;
             background-repeat: no-repeat;
@@ -110,8 +106,8 @@
             text-transform: uppercase;
             color: var(--text-primary);
             background: var(--neu-surface-strong);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             border: 1px solid var(--neu-border);
             box-shadow:
                 6px 6px 14px var(--neu-shadow-dark),
@@ -137,8 +133,8 @@
             padding: 6px 12px;
             border-radius: 999px;
             background: var(--neu-surface-strong);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             border: 1px solid var(--accent-frost);
             box-shadow: 0 0 16px var(--accent-glow);
             font-size: 11px;
@@ -168,7 +164,7 @@
             text-align: center;
             width: 100%;
             max-width: 470px;
-            padding: 16px 14px;
+            padding: 12px 14px;
         }
 
         /* First screen liquid neumorphic prompt */
@@ -180,8 +176,8 @@
             padding: 32px 24px;
             border-radius: 32px;
             background: var(--neu-surface);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             border: 1px solid var(--neu-border);
             box-shadow:
                 14px 14px 28px var(--neu-shadow-dark),
@@ -243,7 +239,7 @@
             100% { transform: scale(1); }
         }
 
-        /* Second screen liquid neumorphic card (flexible height so nothing clips) */
+        /* Second screen liquid neumorphic card */
         .message-box {
             display: none;
             opacity: 0;
@@ -251,10 +247,10 @@
             transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
             line-height: 1.5;
             background: var(--neu-surface);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            min-height: auto;
-            padding: 26px 20px 22px 20px;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            min-height: 670px;
+            padding: 28px 22px 24px 22px;
             border-radius: 28px;
             box-shadow:
                 16px 16px 34px var(--neu-shadow-dark),
@@ -271,17 +267,17 @@
 
         @keyframes localizedPointWave {
             0% { transform: perspective(1000px) scale(1) rotateX(0deg) rotateY(0deg); }
-            25% { transform: perspective(1000px) scale(1.02) rotateX(3deg) rotateY(3deg); }
-            50% { transform: perspective(1000px) scale(0.985) rotateX(-2.5deg) rotateY(-2.5deg); }
-            75% { transform: perspective(1000px) scale(1.01) rotateX(1.5deg) rotateY(-1.5deg); }
+            25% { transform: perspective(1000px) scale(1.03) rotateX(5deg) rotateY(4deg); }
+            50% { transform: perspective(1000px) scale(0.97) rotateX(-4deg) rotateY(-4deg); }
+            75% { transform: perspective(1000px) scale(1.015) rotateX(2deg) rotateY(-2deg); }
             100% { transform: perspective(1000px) scale(1) rotateX(0deg) rotateY(0deg); }
         }
 
         .message-box.wave-active {
-            animation: localizedPointWave 0.55s ease-in-out;
+            animation: localizedPointWave 0.6s ease-in-out;
         }
 
-        /* Partner photo frame inside card with graceful fallback */
+        /* Partner photo frame inside card */
         .photo-frame {
             width: 84px;
             height: 84px;
@@ -295,24 +291,11 @@
             margin: 0 auto 10px auto;
             display: none;
             opacity: 0;
-            position: relative;
             transition: opacity 1.1s ease;
             background: var(--neu-surface-strong);
         }
 
-        .photo-frame-fallback {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 34px;
-            pointer-events: none;
-        }
-
         .photo-frame img {
-            position: relative;
-            z-index: 1;
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -338,35 +321,36 @@
             text-shadow: 0 2px 14px var(--accent-glow);
         }
 
-        /* Strictly 4 lines of text inside card (Wraps cleanly without cutting off text) */
+        /* Strictly 4 lines of text inside card (Pressed glass look) */
         .four-lines-box {
             background: var(--neu-surface);
-            backdrop-filter: blur(6px) saturate(140%);
-            -webkit-backdrop-filter: blur(6px) saturate(140%);
+            backdrop-filter: blur(4px) saturate(140%);
+            -webkit-backdrop-filter: blur(4px) saturate(140%);
             border: 1px solid var(--neu-border);
             border-radius: 18px;
-            padding: 12px 14px;
+            padding: 12px 16px;
             box-shadow:
                 inset 5px 5px 12px var(--neu-shadow-dark),
-                inset -4px -4px 10px rgba(255, 255, 255, 0.45),
+                inset -4px -4px 10px rgba(255, 255, 255, 0.75),
                 0 1px 1px rgba(255, 255, 255, 0.35);
             text-align: center;
         }
 
         .four-lines-box p {
-            margin: 5px 0;
+            margin: 4px 0;
             font-size: 13px;
-            line-height: 1.45;
+            line-height: 1.42;
             color: var(--text-primary);
-            word-wrap: break-word;
-            overflow-wrap: break-word;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         /* Timer box styled to match the song pill design */
         .love-timer {
             margin: 12px auto 0 auto;
             width: 100%;
-            max-width: 310px;
+            max-width: 300px;
             min-height: 40px;
             padding: 8px 16px;
             border-radius: 999px;
@@ -379,8 +363,8 @@
             text-align: center;
             letter-spacing: 0.4px;
             background: var(--neu-surface-strong);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             border: 1px solid var(--neu-border);
             box-shadow:
                 5px 5px 12px var(--neu-shadow-dark),
@@ -405,7 +389,7 @@
             align-items: center;
             gap: 10px;
             width: 100%;
-            max-width: 310px;
+            max-width: 300px;
             padding: 0;
             background: transparent;
             border: none;
@@ -418,9 +402,9 @@
         }
 
         .song-thumb {
-            width: 58px;
-            height: 58px;
-            min-width: 58px;
+            width: 62px;
+            height: 62px;
+            min-width: 62px;
             border-radius: 50%;
             overflow: hidden;
             position: relative;
@@ -435,7 +419,7 @@
         }
 
         .song-thumb-fallback {
-            font-size: 22px;
+            font-size: 23px;
             line-height: 1;
             pointer-events: none;
             user-select: none;
@@ -456,14 +440,14 @@
             min-width: 0;
             width: 100%;
             min-height: 40px;
-            padding: 6px 12px 6px 8px;
+            padding: 6px 11px 6px 8px;
             border-radius: 999px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
             background: var(--neu-surface-strong);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             border: 1px solid var(--neu-border);
             box-shadow:
                 5px 5px 12px var(--neu-shadow-dark),
@@ -472,18 +456,15 @@
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
+        /* No extra border line or glow when playing */
         .song-card.playing .song-pill {
-            border-color: var(--accent-frost);
-            box-shadow:
-                5px 5px 12px var(--neu-shadow-dark),
-                -4px -4px 10px var(--neu-shadow-light),
-                0 0 12px var(--accent-glow);
+            background: var(--neu-surface-strong);
         }
 
         .song-play-btn {
-            width: 26px;
-            height: 26px;
-            min-width: 26px;
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
             border-radius: 50%;
             border: 1px solid var(--neu-border);
             background: var(--neu-surface);
@@ -559,7 +540,7 @@
         .footer-text {
             font-size: 13px;
             color: var(--accent-frost);
-            margin-top: 14px;
+            margin-top: 12px;
             font-weight: 700;
             text-align: center;
             letter-spacing: 0.7px;
@@ -570,7 +551,7 @@
             position: fixed;
             inset: 0;
             z-index: 50;
-            background: rgba(4, 10, 22, 0.76);
+            background: rgba(4, 10, 22, 0.72);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             display: none;
@@ -586,12 +567,12 @@
 
         .modal-card {
             width: 100%;
-            max-width: 490px;
+            max-width: 480px;
             max-height: 88vh;
             overflow-y: auto;
             border-radius: 28px;
             padding: 24px 20px;
-            background: rgba(16, 32, 58, 0.95);
+            background: rgba(16, 32, 58, 0.92);
             border: 1px solid var(--neu-border);
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
             color: #f4f9ff;
@@ -643,7 +624,7 @@
             }
         }
 
-        /* Subtle UID unlock box */
+        /* Subtle UID unlock box (hidden once profile is locked/claimed) */
         .uid-unlock-box {
             margin-top: 14px;
             padding-top: 14px;
@@ -688,11 +669,6 @@
             background: rgba(255, 255, 255, 0.14);
         }
 
-        .action-pill-btn.danger {
-            background: rgba(239, 68, 68, 0.28);
-            border-color: rgba(239, 68, 68, 0.55);
-        }
-
         /* Editor Profile Form Styles */
         .editor-section {
             text-align: left;
@@ -718,7 +694,7 @@
         .editor-field label {
             display: block;
             font-size: 11.5px;
-            color: rgba(255, 255, 255, 0.85);
+            color: rgba(255, 255, 255, 0.82);
             margin-bottom: 4px;
             font-weight: 600;
         }
@@ -792,19 +768,20 @@
 
         @media (max-width: 420px) {
             .message-box {
-                padding: 22px 15px 18px 15px;
+                min-height: 650px;
+                padding: 24px 16px 20px 16px;
             }
             .four-lines-box p {
                 font-size: 12px;
             }
             .song-card {
-                max-width: 285px;
+                max-width: 280px;
                 gap: 9px;
             }
             .song-thumb {
-                width: 54px;
-                height: 54px;
-                min-width: 54px;
+                width: 56px;
+                height: 56px;
+                min-width: 56px;
             }
             .song-pill {
                 min-height: 36px;
@@ -823,26 +800,26 @@
     </style>
 </head>
 <body>
-    <!-- Snow background photo with smooth fallback -->
-    <div class="bg-snow-photo" id="bgSnowPhoto" aria-hidden="true"></div>
+    <!-- Snow background photo -->
+    <div class="bg-snow-photo" aria-hidden="true"></div>
     <div class="bg-vignette" aria-hidden="true"></div>
 
     <!-- Full-screen falling snow & click sparks -->
     <canvas id="canvas"></canvas>
 
-    <!-- Admin & User Mode Switcher (Visible only when Admin UID is unlocked) -->
+    <!-- Admin & User Mode Switcher (Visible only when Admin UID is unlocked on this device) -->
     <div class="mode-switcher-pill" id="modeSwitcherPill" onclick="event.stopPropagation()">
         <button type="button" id="btnUserMode" class="active" onclick="setViewMode('user')">User Mode</button>
         <button type="button" id="btnAdminMode" onclick="setViewMode('admin')">Admin Mode</button>
     </div>
 
-    <!-- Admin Button (First Screen Only) -->
+    <!-- Admin Button for Everyone (First Screen Only) -->
     <button type="button" class="admin-trigger-btn" id="adminTriggerBtn" onclick="openAdminModal(event)">
         Admin
     </button>
 
-    <!-- Audio player with preload="metadata" for faster playback -->
-    <audio id="clipPlayer" preload="metadata" crossorigin="anonymous"></audio>
+    <!-- Lazy audio/video-audio player with preload="none" -->
+    <audio id="clipPlayer" preload="none"></audio>
 
     <div class="container">
         <!-- First Screen -->
@@ -854,10 +831,9 @@
 
         <!-- Second Screen -->
         <div class="message-box" id="messageBox">
-            <!-- Partner photo inside card with emoji fallback -->
+            <!-- Partner photo inside card -->
             <div class="photo-frame" id="photoFrame">
-                <div class="photo-frame-fallback">💑</div>
-                <img id="partnerPhotoImg" alt="Partner Photo">
+                <img id="partnerPhotoImg" src="Rupali_heart.jpg" alt="Partner Photo">
             </div>
 
             <div class="card-header-tag">TO MY FAVORITE PERSON</div>
@@ -884,19 +860,19 @@
         </div>
     </div>
 
-    <!-- Admin Modal -->
+    <!-- Admin Modal (Shows "Welcome from Saroj" to visitors, and Editor Profile to unlocked Admin) -->
     <div class="modal-backdrop" id="adminModalBackdrop" onclick="closeAdminModal(event)">
         <div class="modal-card" onclick="event.stopPropagation()">
             <button type="button" class="modal-close-btn" onclick="closeAdminModal()">✕</button>
 
-            <!-- Visitor View -->
+            <!-- Visitor View: Glowing "Welcome from Saroj" + UID Input (only shown before UID is claimed) -->
             <div id="visitorAdminView">
                 <div class="welcome-saroj-banner">Welcome from Saroj</div>
-                <p style="font-size: 13px; color: rgba(255,255,255,0.82); margin: 0 0 12px 0;">
+                <p style="font-size: 13px; color: rgba(255,255,255,0.8); margin: 0 0 12px 0;">
                     Thank you for visiting this winter memory card ❄️💖
                 </p>
 
-                <!-- UID Input Box -->
+                <!-- UID Input Box: Automatically disappears for all other visitors once claimed & saved -->
                 <div class="uid-unlock-box" id="uidUnlockBox">
                     <input type="password" id="uidInput" class="uid-input" placeholder="Enter Secret UID" onkeydown="if(event.key==='Enter') verifyAdminUid()">
                     <button type="button" class="action-pill-btn" onclick="verifyAdminUid()">Unlock</button>
@@ -904,16 +880,16 @@
                 <div class="status-toast" id="uidStatusMsg"></div>
             </div>
 
-            <!-- Admin Editor Profile View -->
+            <!-- Admin Editor Profile View (Only visible to Saroj after UID verification) -->
             <div id="editorProfileView" style="display: none;">
                 <div class="welcome-saroj-banner" style="font-size: 22px; margin-bottom: 6px;">Saroj's Editor Profile</div>
                 <p style="font-size: 12px; color: #9be7ff; margin: 0 0 14px 0;">
-                    Edit photos, lines, timer date, and songs below.
+                    Short video se automatic audio extract (35s tak) hoga aur Firebase Storage + Firestore par live upload hoga.
                 </p>
 
-                <!-- Section 1: Photos, Love Lines & Timer -->
+                <!-- Photos & Card Text Section -->
                 <div class="editor-section">
-                    <h3>1. Photos, Love Lines &amp; Timer</h3>
+                    <h3>1. Photos &amp; Love Lines</h3>
 
                     <div class="editor-field">
                         <label>Background Snow Photo</label>
@@ -934,7 +910,7 @@
                     </div>
 
                     <div class="editor-field">
-                        <label>Relationship Start Date &amp; Time (For Live Timer)</label>
+                        <label>Together Since (Timer Start Date &amp; Time)</label>
                         <input type="datetime-local" id="editRelationshipDate">
                     </div>
 
@@ -952,18 +928,18 @@
                     </div>
                 </div>
 
-                <!-- Section 2: 5 Songs Editor -->
+                <!-- 5 Songs Editor Section (Short Video -> Audio Extract + Photo + Title + Artist) -->
                 <div class="editor-section">
-                    <h3>2. 5 Songs (Audio File, Short Video, or MP3 Link)</h3>
+                    <h3>2. 5 Songs (Up to 35s Audio via Video/Audio)</h3>
                     <div id="songsEditorList"></div>
                 </div>
 
-                <!-- Section 3: Optional Real Firebase Config for Live Internet Sync -->
+                <!-- Firebase Config (Firestore + Storage) -->
                 <div class="editor-section">
-                    <h3>3. Live Internet Cloud Sync (Optional Firebase Config)</h3>
+                    <h3>3. Firebase Config (Firestore + Storage)</h3>
                     <div class="editor-field">
-                        <label>Paste Firebase Web Config JSON (to sync live across all devices on Netlify/GitHub)</label>
-                        <textarea id="editFirebaseJson" rows="3" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+                        <label>Paste Firebase Web Config JSON (with storageBucket)</label>
+                        <textarea id="editFirebaseJson" rows="3" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","appId":"..."}'></textarea>
                     </div>
                     <button type="button" class="action-pill-btn secondary" style="font-size: 11.5px; padding: 6px 14px;" onclick="applyCustomFirebaseConfig()">
                         Connect Cloud Config
@@ -972,17 +948,14 @@
 
                 <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
                     <button type="button" class="action-pill-btn" id="saveCloudBtn" onclick="saveProfileToCloud()">
-                        Save &amp; Publish
-                    </button>
-                    <button type="button" class="action-pill-btn danger" onclick="resetToDefaults()">
-                        Reset Default
+                        Save &amp; Publish Live
                     </button>
                     <button type="button" class="action-pill-btn secondary" onclick="closeAdminModal()">
                         Close
                     </button>
                 </div>
                 <div class="status-toast" id="editorStatusMsg"></div>
-                <div id="liveSyncDiag" style="margin-top: 8px; font-size: 11px; color: rgba(255,255,255,0.68); line-height: 1.4;"></div>
+                <div id="liveSyncDiag" style="margin-top: 8px; font-size: 11px; color: rgba(255,255,255,0.65); line-height: 1.4;"></div>
             </div>
         </div>
     </div>
@@ -991,45 +964,23 @@
         import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getStorage, ref as storageRef, uploadString, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
 
-        // Admin Secret UID
+        // Secret UID set by Saroj
         const SECRET_ADMIN_UID = 'srjkumar7546';
-        const LOCAL_STORAGE_KEY = 'winter_love_card_config_v2';
+        const LOCAL_STORAGE_KEY = 'winter_love_card_config_v1';
         const FIREBASE_CUSTOM_KEY = 'winter_love_firebase_cfg_v1';
-        const SHARED_SYNC_CHANNEL = 'winter_love_card_live_sync_v2';
+        const SHARED_SYNC_CHANNEL = 'winter_love_card_live_sync_v1';
 
-        // Built-in SVG Data URI winter scene so background never looks broken even without external files
-        const FALLBACK_SNOW_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200">
-                <defs>
-                    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#071326"/>
-                        <stop offset="55%" stop-color="#132c4e"/>
-                        <stop offset="100%" stop-color="#1e436e"/>
-                    </linearGradient>
-                    <radialGradient id="moon" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-                        <stop offset="40%" stop-color="#bde9ff" stop-opacity="0.45"/>
-                        <stop offset="100%" stop-color="#bde9ff" stop-opacity="0"/>
-                    </radialGradient>
-                </defs>
-                <rect width="800" height="1200" fill="url(#sky)"/>
-                <circle cx="610" cy="210" r="150" fill="url(#moon)"/>
-                <circle cx="610" cy="210" r="38" fill="#f4fbff" opacity="0.9"/>
-                <path d="M0 920 Q220 840 430 910 T800 880 L800 1200 L0 1200 Z" fill="#0d213b" opacity="0.85"/>
-                <path d="M0 990 Q260 930 520 1000 T800 960 L800 1200 L0 1200 Z" fill="#163254" opacity="0.92"/>
-            </svg>
-        `);
-
-        // Default configuration with reliable fallback media
+        // Default configuration
         const DEFAULT_CONFIG = {
             adminClaimed: false,
             ownerAuthUid: '',
             updatedAt: 0,
-            backgroundPhoto: '',
-            partnerPhoto: '',
+            backgroundPhoto: '1000200655.png',
+            partnerPhoto: 'Rupali_heart.jpg',
             cardTitle: 'You Still Give Me Butterflies 🦋',
-            relationshipStartISO: '2024-01-01T00:00',
+            relationshipStartISO: '2024-01-01T00:00:00',
             fourLines: [
                 'In a world of 8 billion souls, my heart chose yours again.',
                 'Every quiet winter moment feels warmer with you near.',
@@ -1039,38 +990,38 @@
             songs: [
                 {
                     id: 'song-card-1',
-                    title: 'Winter Tenderness',
-                    artist: 'Acoustic Piano',
-                    photo: '',
-                    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'
+                    title: 'Churai Janda Eh',
+                    artist: 'Jassie Gill',
+                    photo: 'song1.jpg',
+                    src: 'https://www.bensound.com/bensound-music/bensound-tenderness.mp3'
                 },
                 {
                     id: 'song-card-2',
-                    title: 'Snowfall Melody',
-                    artist: 'Midnight Strings',
-                    photo: '',
-                    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3'
+                    title: 'Winter Glow',
+                    artist: 'Bensound',
+                    photo: 'song2.jpg',
+                    src: 'https://www.bensound.com/bensound-music/bensound-slowmotion.mp3'
                 },
                 {
                     id: 'song-card-3',
                     title: 'Midnight Echo',
-                    artist: 'Soft Serenade',
-                    photo: '',
-                    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3'
+                    artist: 'Bensound',
+                    photo: 'song3.jpg',
+                    src: 'https://www.bensound.com/bensound-music/bensound-memories.mp3'
                 },
                 {
                     id: 'song-card-4',
                     title: 'Soft Footsteps',
-                    artist: 'Winter Breeze',
-                    photo: '',
-                    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3'
+                    artist: 'Bensound',
+                    photo: 'song4.jpg',
+                    src: 'https://www.bensound.com/bensound-music/bensound-allthat.mp3'
                 },
                 {
                     id: 'song-card-5',
                     title: 'Forever Warmth',
-                    artist: 'Starlight',
-                    photo: '',
-                    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3'
+                    artist: 'Bensound',
+                    photo: 'song5.jpg',
+                    src: 'https://www.bensound.com/bensound-music/bensound-sunny.mp3'
                 }
             ]
         };
@@ -1084,14 +1035,10 @@
                 relationshipStartISO: parsed.relationshipStartISO || DEFAULT_CONFIG.relationshipStartISO,
                 fourLines: Array.isArray(parsed.fourLines) && parsed.fourLines.length === 4
                     ? parsed.fourLines
-                    : [...DEFAULT_CONFIG.fourLines],
+                    : DEFAULT_CONFIG.fourLines,
                 songs: Array.isArray(parsed.songs) && parsed.songs.length === 5
-                    ? parsed.songs.map((s, i) => ({
-                        ...DEFAULT_CONFIG.songs[i],
-                        ...s,
-                        id: s.id || `song-card-${i + 1}`
-                    }))
-                    : JSON.parse(JSON.stringify(DEFAULT_CONFIG.songs))
+                    ? parsed.songs
+                    : DEFAULT_CONFIG.songs
             };
         }
 
@@ -1127,15 +1074,18 @@
             }
         }
 
-        let CONFIG = loadLocalConfig() || normalizeConfig(DEFAULT_CONFIG);
+        let CONFIG = loadLocalConfig() || JSON.parse(JSON.stringify(DEFAULT_CONFIG));
         let draftConfig = JSON.parse(JSON.stringify(CONFIG));
         let isAdminUnlocked = Boolean(localStorage.getItem('winter_admin_unlocked') === '1');
         let currentViewMode = 'user';
         let db = null;
+        let storage = null;
         let auth = null;
         let currentUser = null;
         let profileDocRef = null;
+        let activeAppId = 'default-app-id';
         let cloudReady = false;
+        let storageReady = false;
         let cloudInitError = '';
         let isLivePublishedOnCloud = false;
 
@@ -1158,20 +1108,38 @@
             return null;
         }
 
+        async function verifyRealInternetReachability() {
+            if (!hasLiveInternetConnection()) return false;
+            try {
+                const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const timeoutId = controller ? setTimeout(() => controller.abort(), 3500) : null;
+                const resp = await fetch('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js', {
+                    method: 'HEAD',
+                    mode: 'no-cors',
+                    cache: 'no-store',
+                    signal: controller ? controller.signal : undefined
+                });
+                if (timeoutId) clearTimeout(timeoutId);
+                return Boolean(resp);
+            } catch (_) {
+                return false;
+            }
+        }
+
         function renderSyncDiag() {
             const diagEl = document.getElementById('liveSyncDiag');
             if (!diagEl) return;
             const host = window.location.hostname || 'local';
             const online = hasLiveInternetConnection();
-            if (cloudReady && online) {
-                diagEl.textContent = isLivePublishedOnCloud
-                    ? 'Cloud Sync: Connected & Live on Internet ✓'
-                    : 'Cloud Sync: Connected (Click "Save & Publish" to push live)';
-            } else if (!online) {
-                diagEl.textContent = 'Offline Mode: Saved locally on this browser.';
-            } else {
-                diagEl.textContent = `Local Mode on ${host}: Saved in browser (${cloudInitError || 'Add Firebase Config in Section 3 for cross-device live sync'}).`;
-            }
+            const storageBadge = storageReady ? ' + Storage Active' : ' (No Storage Bucket)';
+            const modeText = (cloudReady && online)
+                ? (isLivePublishedOnCloud
+                    ? `Cloud Sync: Live on Internet${storageBadge}`
+                    : `Cloud Sync: Ready${storageBadge}`)
+                : (!online
+                    ? 'Cloud Sync: No Internet Connection (Not live)'
+                    : `Cloud Sync: Not Live on ${host} (${cloudInitError || 'No Firebase cloud config'})`);
+            diagEl.textContent = modeText;
         }
 
         if (broadcastChannel) {
@@ -1201,27 +1169,42 @@
             }
         });
 
+        // Initialize Firebase Cloud Backend (Firestore + Firebase Storage)
         async function initCloudSync() {
             try {
                 const firebaseConfig = getActiveFirebaseConfig();
                 if (!firebaseConfig || !firebaseConfig.projectId) {
                     cloudReady = false;
-                    cloudInitError = 'No Firebase Config';
+                    storageReady = false;
+                    cloudInitError = 'Static hosting without Firebase config';
                     renderSyncDiag();
                     applyConfigToUI();
                     return;
                 }
 
-                // Clean up existing apps if reconnecting with custom config
                 const existingApps = getApps();
                 for (const appInstance of existingApps) {
                     await deleteApp(appInstance);
                 }
 
-                const appId = typeof __app_id !== 'undefined' ? __app_id : (firebaseConfig.projectId || 'winter-love-card');
+                activeAppId = typeof __app_id !== 'undefined' ? __app_id : (firebaseConfig.projectId || 'default-app-id');
                 const app = initializeApp(firebaseConfig);
                 auth = getAuth(app);
                 db = getFirestore(app);
+
+                if (firebaseConfig.storageBucket) {
+                    try {
+                        storage = getStorage(app);
+                        storageReady = true;
+                    } catch (stErr) {
+                        console.warn('Storage init warning:', stErr);
+                        storage = null;
+                        storageReady = false;
+                    }
+                } else {
+                    storage = null;
+                    storageReady = false;
+                }
 
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                     const cred = await signInWithCustomToken(auth, __initial_auth_token);
@@ -1233,14 +1216,14 @@
 
                 if (!currentUser) {
                     cloudReady = false;
-                    cloudInitError = 'Auth failed';
+                    cloudInitError = 'Auth user missing';
                     renderSyncDiag();
                     return;
                 }
 
-                profileDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'winter_card_config', 'main');
+                profileDocRef = doc(db, 'artifacts', activeAppId, 'public', 'data', 'winter_card_config', 'main');
                 cloudReady = hasLiveInternetConnection();
-                cloudInitError = '';
+                cloudInitError = cloudReady ? '' : 'Offline';
                 renderSyncDiag();
 
                 onSnapshot(profileDocRef, (snap) => {
@@ -1271,15 +1254,16 @@
                     console.warn('Cloud sync listener warning:', error);
                     cloudReady = false;
                     isLivePublishedOnCloud = false;
-                    cloudInitError = error && error.code ? error.code : 'Firestore rules blocked';
+                    cloudInitError = error && error.code ? error.code : 'Listener blocked';
                     renderSyncDiag();
                     applyConfigToUI();
                 });
             } catch (err) {
-                console.warn('Cloud init fallback to local mode:', err);
+                console.warn('Cloud init fallback to local defaults:', err);
                 cloudReady = false;
+                storageReady = false;
                 isLivePublishedOnCloud = false;
-                cloudInitError = err && err.message ? err.message.slice(0, 48) : 'Init failed';
+                cloudInitError = err && err.message ? err.message.slice(0, 60) : 'Init failed';
                 renderSyncDiag();
                 applyConfigToUI();
             }
@@ -1297,39 +1281,47 @@
             try {
                 const parsed = JSON.parse(rawJson);
                 if (!parsed.apiKey || !parsed.projectId) {
-                    statusEl.textContent = 'Invalid JSON: apiKey and projectId are required.';
+                    statusEl.textContent = 'Invalid JSON: apiKey and projectId required.';
                     return;
                 }
                 localStorage.setItem(FIREBASE_CUSTOM_KEY, JSON.stringify(parsed));
-                statusEl.textContent = 'Connecting to Firebase...';
+                statusEl.textContent = 'Connecting Firebase...';
                 await initCloudSync();
-                statusEl.textContent = cloudReady ? 'Firebase Connected ✓ Now click Save & Publish.' : `Connection failed: ${cloudInitError}`;
-            } catch (e) {
-                statusEl.textContent = 'Invalid JSON format. Paste valid Firebase config JSON.';
+                statusEl.textContent = cloudReady
+                    ? `Firebase Connected${storageReady ? ' (Storage Ready ✓)' : ' (Add storageBucket for large audio)'}`
+                    : `Connection failed: ${cloudInitError}`;
+            } catch (_) {
+                statusEl.textContent = 'Invalid JSON format.';
             }
         };
 
+        // Upload any Data URL (image or 35s audio) to Firebase Storage and return its public HTTPS URL
+        async function uploadDataUrlIfNeeded(value, storagePath) {
+            if (!value || typeof value !== 'string' || !value.startsWith('data:')) {
+                return value; // Already a normal URL or filename
+            }
+            if (!storage || !storageReady) {
+                return value; // Fallback to inline Data URL if Storage isn't configured
+            }
+            const fileRef = storageRef(storage, `winter_card/${activeAppId}/${storagePath}`);
+            await uploadString(fileRef, value, 'data_url');
+            return await getDownloadURL(fileRef);
+        }
+
         function applyConfigToUI() {
             try {
-                // Background image with reliable built-in SVG fallback
-                const bgEl = document.getElementById('bgSnowPhoto');
-                if (bgEl) {
-                    const bgSrc = CONFIG.backgroundPhoto || FALLBACK_SNOW_SVG;
-                    bgEl.style.backgroundImage = `url("${bgSrc}")`;
+                const bgEl = document.querySelector('.bg-snow-photo');
+                if (bgEl && CONFIG.backgroundPhoto) {
+                    bgEl.style.backgroundImage = `url('${CONFIG.backgroundPhoto}')`;
                 }
 
-                // Partner circular photo with graceful fallback
                 const partnerImg = document.getElementById('partnerPhotoImg');
-                if (partnerImg) {
-                    if (CONFIG.partnerPhoto) {
-                        partnerImg.style.display = 'block';
-                        partnerImg.src = CONFIG.partnerPhoto;
-                        partnerImg.onerror = () => {
-                            partnerImg.style.display = 'none';
-                        };
-                    } else {
+                if (partnerImg && CONFIG.partnerPhoto) {
+                    partnerImg.style.display = 'block';
+                    partnerImg.src = CONFIG.partnerPhoto;
+                    partnerImg.onerror = () => {
                         partnerImg.style.display = 'none';
-                    }
+                    };
                 }
 
                 const titleEl = document.getElementById('cardTitleDisplay');
@@ -1345,7 +1337,7 @@
                     }
                 }
 
-                // Hide UID box from other visitors once admin has claimed the profile
+                // Hide UID box from other visitors once admin has claimed & saved the profile
                 const uidUnlockBox = document.getElementById('uidUnlockBox');
                 if (uidUnlockBox) {
                     uidUnlockBox.style.display = (CONFIG.adminClaimed && !isAdminUnlocked) ? 'none' : 'flex';
@@ -1375,10 +1367,7 @@
             document.getElementById('uidStatusMsg').textContent = '';
             document.getElementById('editorStatusMsg').textContent = '';
 
-            // If unlocked and user clicks top-right Admin button, open Admin Mode directly
-            if (isAdminUnlocked) {
-                currentViewMode = 'admin';
-                updateModeButtons();
+            if (isAdminUnlocked && currentViewMode === 'admin') {
                 visitorView.style.display = 'none';
                 editorView.style.display = 'block';
                 populateEditorForm();
@@ -1482,8 +1471,8 @@
             document.getElementById('editLine2').value = draftConfig.fourLines[1] || '';
             document.getElementById('editLine3').value = draftConfig.fourLines[2] || '';
             document.getElementById('editLine4').value = draftConfig.fourLines[3] || '';
-            document.getElementById('bgPhotoStatus').textContent = draftConfig.backgroundPhoto ? 'Custom set ✓' : '';
-            document.getElementById('partnerPhotoStatus').textContent = draftConfig.partnerPhoto ? 'Custom set ✓' : '';
+            document.getElementById('bgPhotoStatus').textContent = '';
+            document.getElementById('partnerPhotoStatus').textContent = '';
 
             try {
                 document.getElementById('editFirebaseJson').value = localStorage.getItem(FIREBASE_CUSTOM_KEY) || '';
@@ -1497,10 +1486,10 @@
                 item.className = 'song-editor-item';
                 item.innerHTML = `
                     <div class="song-editor-header">
-                        <img id="editSongPreview-${idx}" class="song-editor-preview" src="${song.photo || ''}" alt="Song ${idx + 1}" onerror="this.style.opacity='0.25'">
+                        <img id="editSongPreview-${idx}" class="song-editor-preview" src="${song.photo || ''}" alt="Song ${idx + 1}" onerror="this.style.opacity='0.3'">
                         <div style="flex:1;">
                             <div style="font-size: 12px; font-weight: 700; color: #9be7ff;">Song #${idx + 1}</div>
-                            <div id="editSongAudioStatus-${idx}" style="font-size: 11px; color: rgba(255,255,255,0.78);">
+                            <div id="editSongAudioStatus-${idx}" style="font-size: 11px; color: rgba(255,255,255,0.75);">
                                 ${song.src ? 'Audio Ready ✓' : 'No audio'}
                             </div>
                         </div>
@@ -1513,33 +1502,20 @@
                         <label>Artist Name</label>
                         <input type="text" id="editSongArtist-${idx}" value="${escapeHtml(song.artist || '')}" placeholder="Artist name">
                     </div>
-                    <div class="editor-field">
-                        <label>Direct MP3 / Audio URL (Optional)</label>
-                        <input type="text" id="editSongUrl-${idx}" value="${song.src && !song.src.startsWith('data:') ? escapeHtml(song.src) : ''}" placeholder="https://example.com/song.mp3" oninput="handleSongUrlInput(this.value, ${idx})">
-                    </div>
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                         <label class="file-upload-label">
                             🖼️ Song Photo
                             <input type="file" accept="image/*" onchange="handleSongPhotoSelect(event, ${idx})">
                         </label>
                         <label class="file-upload-label">
-                            🎬 Upload Audio / Short Video
-                            <input type="file" accept="audio/*,video/*" onchange="handleShortVideoSelect(event, ${idx})">
+                            🎬 Upload Short Video (35s Auto Audio)
+                            <input type="file" accept="video/*,audio/*" onchange="handleShortVideoSelect(event, ${idx})">
                         </label>
                     </div>
                 `;
                 list.appendChild(item);
             });
         }
-
-        window.handleSongUrlInput = function (val, idx) {
-            const trimmed = (val || '').trim();
-            const statusEl = document.getElementById(`editSongAudioStatus-${idx}`);
-            if (trimmed) {
-                draftConfig.songs[idx].src = trimmed;
-                if (statusEl) statusEl.textContent = 'External Audio URL Ready ✓';
-            }
-        };
 
         function escapeHtml(str) {
             return String(str)
@@ -1577,10 +1553,10 @@
             const file = event.target.files && event.target.files[0];
             if (!file) return;
             const statusEl = document.getElementById(key === 'backgroundPhoto' ? 'bgPhotoStatus' : 'partnerPhotoStatus');
-            statusEl.textContent = 'Compressing...';
+            statusEl.textContent = 'Processing...';
             try {
-                const maxDim = key === 'backgroundPhoto' ? 720 : 220;
-                const qual = key === 'backgroundPhoto' ? 0.65 : 0.75;
+                const maxDim = key === 'backgroundPhoto' ? 960 : 280;
+                const qual = key === 'backgroundPhoto' ? 0.72 : 0.78;
                 const dataUrl = await compressImageFile(file, maxDim, qual);
                 draftConfig[key] = dataUrl;
                 CONFIG[key] = dataUrl;
@@ -1599,7 +1575,7 @@
             const file = event.target.files && event.target.files[0];
             if (!file) return;
             try {
-                const dataUrl = await compressImageFile(file, 160, 0.72);
+                const dataUrl = await compressImageFile(file, 180, 0.75);
                 draftConfig.songs[idx].photo = dataUrl;
                 CONFIG.songs[idx].photo = dataUrl;
                 CONFIG.updatedAt = Date.now();
@@ -1618,38 +1594,26 @@
         };
 
         /**
-         * Extract audio from audio files directly, or extract audio track from short videos
-         * with size validation and clean memory cleanup.
+         * Extract ONLY the audio track (up to 35 seconds) from a short video
+         * and discard the video frames immediately.
          */
         window.handleShortVideoSelect = async function (event, idx) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
 
             const statusEl = document.getElementById(`editSongAudioStatus-${idx}`);
-            const urlInput = document.getElementById(`editSongUrl-${idx}`);
-            if (urlInput) urlInput.value = '';
+            statusEl.textContent = 'Extracting audio (up to 35s)...';
 
-            // Direct audio file handling
             if (file.type.startsWith('audio/')) {
-                if (file.size > 1.2 * 1024 * 1024) {
-                    statusEl.textContent = 'Audio file too large (>1.2MB). Choose a shorter clip.';
-                    return;
-                }
-                statusEl.textContent = 'Reading audio file...';
                 const reader = new FileReader();
                 reader.onload = () => {
                     draftConfig.songs[idx].src = reader.result;
-                    statusEl.textContent = 'Audio ready ✓';
-                };
-                reader.onerror = () => {
-                    statusEl.textContent = 'Failed to read audio file.';
+                    statusEl.textContent = 'Audio file ready ✓';
                 };
                 reader.readAsDataURL(file);
                 return;
             }
 
-            // Video file -> extract audio track
-            statusEl.textContent = 'Extracting audio (please wait)...';
             let objectUrl = '';
             let videoEl = null;
             let audioCtx = null;
@@ -1658,31 +1622,31 @@
                 objectUrl = URL.createObjectURL(file);
                 videoEl = document.createElement('video');
                 videoEl.src = objectUrl;
+                videoEl.crossOrigin = 'anonymous';
                 videoEl.playsInline = true;
                 videoEl.muted = false;
-                videoEl.volume = 0.01; // Keep audible for captureStream/MediaElementSource on mobile
+                videoEl.volume = 0.01;
 
                 await new Promise((resolve, reject) => {
                     videoEl.onloadedmetadata = resolve;
-                    videoEl.onerror = () => reject(new Error('Video metadata error'));
+                    videoEl.onerror = reject;
                 });
 
-                // Cap clip duration at 18 seconds so base64 stays compact for localStorage & Firestore
-                const clipDuration = Math.min(videoEl.duration || 12, 18);
+                // Support up to 35 seconds (best paired with Firebase Storage)
+                const clipDuration = Math.min(videoEl.duration || 35, 35);
 
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
                 audioCtx = new AudioCtx();
                 if (audioCtx.state === 'suspended') {
                     await audioCtx.resume();
                 }
-
                 const source = audioCtx.createMediaElementSource(videoEl);
                 const dest = audioCtx.createMediaStreamDestination();
                 source.connect(dest);
 
-                const mimeType = (typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported('audio/webm;codecs=opus'))
+                const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
                     ? 'audio/webm;codecs=opus'
-                    : ((typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported('audio/webm')) ? 'audio/webm' : '');
+                    : (MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '');
 
                 const recorder = mimeType
                     ? new MediaRecorder(dest.stream, { mimeType, audioBitsPerSecond: 32000 })
@@ -1717,15 +1681,11 @@
                 recorder.stop();
                 const extractedAudioDataUrl = await recordingDone;
 
-                if (extractedAudioDataUrl && extractedAudioDataUrl.length > 750000) {
-                    statusEl.textContent = 'Extracted audio too large for cloud limit. Try a 10s clip.';
-                } else {
-                    draftConfig.songs[idx].src = extractedAudioDataUrl;
-                    statusEl.textContent = 'Audio extracted & ready ✓';
-                }
+                draftConfig.songs[idx].src = extractedAudioDataUrl;
+                statusEl.textContent = `Audio extracted (${Math.round(clipDuration)}s, video discarded) ✓`;
             } catch (err) {
                 console.error('Audio extraction failed:', err);
-                statusEl.textContent = 'Extraction blocked on this device. Use MP3 file or URL.';
+                statusEl.textContent = 'Could not extract audio. Try an MP3 or shorter video.';
             } finally {
                 if (objectUrl) URL.revokeObjectURL(objectUrl);
                 if (videoEl) {
@@ -1738,19 +1698,6 @@
             }
         };
 
-        window.resetToDefaults = function () {
-            if (!isAdminUnlocked) return;
-            CONFIG = normalizeConfig(DEFAULT_CONFIG);
-            CONFIG.adminClaimed = true;
-            CONFIG.updatedAt = Date.now();
-            draftConfig = JSON.parse(JSON.stringify(CONFIG));
-            saveLocalConfig(CONFIG);
-            notifyOtherTabs(CONFIG);
-            applyConfigToUI();
-            populateEditorForm();
-            document.getElementById('editorStatusMsg').textContent = 'Reset to defaults ✓';
-        };
-
         window.saveProfileToCloud = async function () {
             if (!isAdminUnlocked) return;
             const statusEl = document.getElementById('editorStatusMsg');
@@ -1761,7 +1708,6 @@
             if (relDateVal) {
                 draftConfig.relationshipStartISO = relDateVal;
             }
-
             draftConfig.fourLines = [
                 document.getElementById('editLine1').value.trim() || DEFAULT_CONFIG.fourLines[0],
                 document.getElementById('editLine2').value.trim() || DEFAULT_CONFIG.fourLines[1],
@@ -1772,12 +1718,8 @@
             draftConfig.songs.forEach((song, idx) => {
                 const tEl = document.getElementById(`editSongTitle-${idx}`);
                 const aEl = document.getElementById(`editSongArtist-${idx}`);
-                const uEl = document.getElementById(`editSongUrl-${idx}`);
                 if (tEl) song.title = tEl.value.trim() || `Song ${idx + 1}`;
                 if (aEl) song.artist = aEl.value.trim() || '';
-                if (uEl && uEl.value.trim()) {
-                    song.src = uEl.value.trim();
-                }
             });
 
             draftConfig.adminClaimed = true;
@@ -1791,33 +1733,72 @@
             notifyOtherTabs(CONFIG);
             applyConfigToUI();
 
+            if (!hasLiveInternetConnection()) {
+                isLivePublishedOnCloud = false;
+                statusEl.textContent = savedLocally
+                    ? 'Not live on internet: No network connection (Saved only on this device).'
+                    : 'Not live on internet: No network connection.';
+                renderSyncDiag();
+                return;
+            }
+
             if (!cloudReady || !db || !profileDocRef || !currentUser) {
                 isLivePublishedOnCloud = false;
                 statusEl.textContent = savedLocally
-                    ? 'Saved Locally ✓ (Add Firebase Config in Section 3 for cross-device live sync)'
-                    : 'Storage limit exceeded—use smaller photos or MP3 URLs.';
+                    ? 'Not live on internet: Cloud backend is not connected on this host.'
+                    : 'Not live on internet: Cloud backend is not connected.';
                 renderSyncDiag();
                 return;
             }
 
             saveBtn.disabled = true;
-            statusEl.textContent = 'Publishing live to cloud...';
+            statusEl.textContent = storageReady
+                ? 'Uploading audio & photos to Firebase Storage...'
+                : 'Uploading to Firestore...';
 
             try {
-                const publishStamp = Date.now();
-                const payloadToPublish = {
-                    ...CONFIG,
-                    updatedAt: publishStamp,
-                    adminClaimed: true,
-                    ownerAuthUid: currentUser.uid
-                };
+                const onlineReachable = await verifyRealInternetReachability();
+                if (!onlineReachable) {
+                    throw new Error('No real internet reachability');
+                }
 
+                const publishStamp = Date.now();
+                const payloadToPublish = JSON.parse(JSON.stringify(CONFIG));
+                payloadToPublish.updatedAt = publishStamp;
+                payloadToPublish.adminClaimed = true;
+                payloadToPublish.ownerAuthUid = currentUser.uid;
+
+                // Upload photos and 35s audio files to Firebase Storage if enabled
+                if (storageReady && storage) {
+                    payloadToPublish.backgroundPhoto = await uploadDataUrlIfNeeded(
+                        payloadToPublish.backgroundPhoto,
+                        `bg_${publishStamp}.jpg`
+                    );
+                    payloadToPublish.partnerPhoto = await uploadDataUrlIfNeeded(
+                        payloadToPublish.partnerPhoto,
+                        `partner_${publishStamp}.jpg`
+                    );
+
+                    for (let i = 0; i < payloadToPublish.songs.length; i++) {
+                        statusEl.textContent = `Uploading Song #${i + 1} to Firebase Storage...`;
+                        payloadToPublish.songs[i].photo = await uploadDataUrlIfNeeded(
+                            payloadToPublish.songs[i].photo,
+                            `song_${i + 1}_photo_${publishStamp}.jpg`
+                        );
+                        payloadToPublish.songs[i].src = await uploadDataUrlIfNeeded(
+                            payloadToPublish.songs[i].src,
+                            `song_${i + 1}_audio_${publishStamp}.webm`
+                        );
+                    }
+                }
+
+                statusEl.textContent = 'Saving live metadata to Firestore...';
                 await setDoc(profileDocRef, payloadToPublish, { merge: true });
+
                 const verifiedSnap = await getDoc(profileDocRef);
                 const verifiedData = verifiedSnap && verifiedSnap.exists() ? verifiedSnap.data() : null;
-
                 if (!verifiedData || Number(verifiedData.updatedAt || 0) < publishStamp) {
-                    throw new Error('Cloud verification mismatch');
+                    throw new Error('Cloud readback mismatch');
                 }
 
                 CONFIG = normalizeConfig({
@@ -1825,19 +1806,25 @@
                     ...verifiedData,
                     updatedAt: Math.max(publishStamp, Number(verifiedData.updatedAt || 0))
                 });
+                draftConfig = JSON.parse(JSON.stringify(CONFIG));
                 saveLocalConfig(CONFIG);
                 notifyOtherTabs(CONFIG);
                 applyConfigToUI();
 
                 isLivePublishedOnCloud = true;
-                statusEl.textContent = 'Live on Internet ✓ All visitors will see updates.';
+                statusEl.textContent = storageReady
+                    ? 'Live on Internet ✓ Stored in Firebase Storage!'
+                    : 'Live on Internet ✓ Verified on Firestore.';
                 renderSyncDiag();
             } catch (err) {
                 console.error('Cloud save error:', err);
                 isLivePublishedOnCloud = false;
-                const msg = (err && err.message && err.message.includes('exceeds the maximum allowed size'))
-                    ? 'Saved locally, but cloud 1MB limit hit—use MP3 links or shorter clips.'
-                    : 'Saved locally, but cloud sync failed. Check Firestore rules/internet.';
+                const errMsg = err && err.message ? err.message : '';
+                const msg = errMsg.includes('exceeds the maximum allowed size')
+                    ? 'Not live: Firestore 1MB limit hit—enable Firebase Storage in Section 3!'
+                    : (errMsg.includes('storage/unauthorized')
+                        ? 'Not live: Firebase Storage rules blocked upload (set rules to allow read, write).'
+                        : 'Not live: Cloud upload failed—check Firebase Storage/Firestore rules.');
                 statusEl.textContent = msg;
                 renderSyncDiag();
             } finally {
@@ -1931,7 +1918,7 @@
             const playPromise = clipPlayer.play();
             if (playPromise && typeof playPromise.catch === 'function') {
                 playPromise.catch((err) => {
-                    console.warn('Playback blocked or unsupported source:', err);
+                    console.warn('Playback blocked:', err);
                     stopSongClip();
                 });
             }
@@ -1939,16 +1926,12 @@
 
         function renderSongCards() {
             if (!songListEl) return;
-            const previouslyPlayingId = activeSongIdx >= 0 && CONFIG.songs[activeSongIdx] ? CONFIG.songs[activeSongIdx].id : null;
             songListEl.innerHTML = '';
 
             CONFIG.songs.slice(0, 5).forEach((song, idx) => {
                 const card = document.createElement('div');
                 card.className = 'song-card';
                 card.id = song.id || `song-card-${idx}`;
-                if (previouslyPlayingId === card.id && !clipPlayer.paused) {
-                    card.classList.add('playing');
-                }
 
                 card.addEventListener('click', (e) => {
                     e.stopPropagation();
@@ -1963,16 +1946,14 @@
                 fallback.textContent = '🎵';
                 thumb.appendChild(fallback);
 
-                if (song.photo) {
-                    const img = document.createElement('img');
-                    img.src = song.photo;
-                    img.alt = song.title;
-                    img.loading = 'lazy';
-                    img.onerror = () => {
-                        img.style.display = 'none';
-                    };
-                    thumb.appendChild(img);
-                }
+                const img = document.createElement('img');
+                img.src = song.photo;
+                img.alt = song.title;
+                img.loading = 'lazy';
+                img.onerror = () => {
+                    img.style.display = 'none';
+                };
+                thumb.appendChild(img);
 
                 const pill = document.createElement('div');
                 pill.className = 'song-pill';
@@ -1984,7 +1965,7 @@
 
                 const iconSpan = document.createElement('span');
                 iconSpan.className = 'song-btn-icon';
-                iconSpan.textContent = (previouslyPlayingId === card.id && !clipPlayer.paused) ? '❚❚' : '▶';
+                iconSpan.textContent = '▶';
                 btn.appendChild(iconSpan);
 
                 const svgNS = 'http://www.w3.org/2000/svg';
@@ -2197,11 +2178,13 @@
             const days = Math.floor(diff / (1000 * 60 * 60 * 24));
             const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
             const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+            const milliseconds = String(Math.floor((diff % 1000) / 10)).padStart(2, '0');
 
-            timerEl.textContent = `Together for: ${days} Days, ${hours} Hours, ${minutes} Mins`;
+            timerEl.textContent = `Together: ${days}d ${hours}h ${minutes}m ${seconds}s.${milliseconds}`;
         }
         updateTimer();
-        setInterval(updateTimer, 1000);
+        setInterval(updateTimer, 50);
 
         window.openHeart = function () {
             const startScreen = document.getElementById('startScreen');
