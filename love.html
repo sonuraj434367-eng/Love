@@ -1499,7 +1499,11 @@
             statusEl.textContent = 'Publishing live for everyone...';
 
             try {
-                await setDoc(profileDocRef, CONFIG);
+                await setDoc(profileDocRef, {
+                    ...CONFIG,
+                    adminClaimed: true,
+                    ownerAuthUid: currentUser.uid
+                }, { merge: true });
                 statusEl.textContent = 'Published Live! Everyone will now see your updated songs & photos ✓';
             } catch (err) {
                 console.error('Cloud save error:', err);
