@@ -239,7 +239,7 @@
             100% { transform: scale(1); }
         }
 
-        /* Second screen liquid neumorphic card - trimmed to screenshot red lines */
+        /* Second screen liquid neumorphic card */
         .message-box {
             display: none;
             opacity: 0;
@@ -321,7 +321,7 @@
             text-shadow: 0 2px 14px var(--accent-glow);
         }
 
-        /* Strictly 4 lines of text inside card */
+        /* Strictly 4 lines of text inside card (Pressed glass look) */
         .four-lines-box {
             background: var(--neu-surface);
             backdrop-filter: blur(4px) saturate(140%);
@@ -456,6 +456,7 @@
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
+        /* No extra border line or glow when playing */
         .song-card.playing .song-pill {
             background: var(--neu-surface-strong);
         }
@@ -477,6 +478,7 @@
             position: relative;
         }
 
+        /* Circular progress ring around play/pause button */
         .song-progress-ring {
             position: absolute;
             inset: -2px;
@@ -945,8 +947,9 @@
 
         // Secret UID set by Saroj
         const SECRET_ADMIN_UID = 'srjkumar7546';
+        const LOCAL_STORAGE_KEY = 'winter_love_card_config_v1';
 
-        // Default configuration (used until cloud updates are saved)
+        // Default configuration (used until cloud/local updates are saved)
         const DEFAULT_CONFIG = {
             adminClaimed: false,
             ownerAuthUid: '',
@@ -999,9 +1002,39 @@
             ]
         };
 
-        let CONFIG = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-        let draftConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-        let isAdminUnlocked = false;
+        function loadLocalConfig() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                return {
+                    ...DEFAULT_CONFIG,
+                    ...parsed,
+                    fourLines: Array.isArray(parsed.fourLines) && parsed.fourLines.length === 4
+                        ? parsed.fourLines
+                        : DEFAULT_CONFIG.fourLines,
+                    songs: Array.isArray(parsed.songs) && parsed.songs.length === 5
+                        ? parsed.songs
+                        : DEFAULT_CONFIG.songs
+                };
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function saveLocalConfig(cfg) {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(cfg));
+                return true;
+            } catch (err) {
+                console.warn('LocalStorage quota warning:', err);
+                return false;
+            }
+        }
+
+        let CONFIG = loadLocalConfig() || JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+        let draftConfig = JSON.parse(JSON.stringify(CONFIG));
+        let isAdminUnlocked = Boolean(localStorage.getItem('winter_admin_unlocked') === '1');
         let currentViewMode = 'user'; // 'user' | 'admin'
         let db = null;
         let auth = null;
@@ -1048,10 +1081,15 @@
                                 : DEFAULT_CONFIG.songs
                         };
                         draftConfig = JSON.parse(JSON.stringify(CONFIG));
+                        saveLocalConfig(CONFIG);
 
-                        // Recognize owner if same authenticated cloud user returns
-                        if (CONFIG.ownerAuthUid && currentUser && CONFIG.ownerAuthUid === currentUser.uid) {
+                        // Recognize owner if same authenticated cloud user returns or device already unlocked
+                        if (
+                            (CONFIG.ownerAuthUid && currentUser && CONFIG.ownerAuthUid === currentUser.uid) ||
+                            localStorage.getItem('winter_admin_unlocked') === '1'
+                        ) {
                             isAdminUnlocked = true;
+                            try { localStorage.setItem('winter_admin_unlocked', '1'); } catch (_) {}
                         }
                     }
                     applyConfigToUI();
@@ -1143,16 +1181,34 @@
             document.getElementById('adminModalBackdrop').classList.remove('open');
         };
 
-        window.verifyAdminUid = function () {
+        window.verifyAdminUid = async function () {
             const input = document.getElementById('uidInput');
             const statusMsg = document.getElementById('uidStatusMsg');
             const entered = (input.value || '').trim();
 
             if (entered === SECRET_ADMIN_UID) {
                 isAdminUnlocked = true;
+                try { localStorage.setItem('winter_admin_unlocked', '1'); } catch (_) {}
                 currentViewMode = 'admin';
                 input.value = '';
                 statusMsg.textContent = '';
+
+                // Immediately claim & lock UID globally so no other visitor sees the UID input box
+                CONFIG.adminClaimed = true;
+                draftConfig.adminClaimed = true;
+                if (currentUser && currentUser.uid) {
+                    CONFIG.ownerAuthUid = currentUser.uid;
+                    draftConfig.ownerAuthUid = currentUser.uid;
+                }
+                saveLocalConfig(CONFIG);
+
+                if (db && profileDocRef && currentUser) {
+                    try {
+                        await setDoc(profileDocRef, CONFIG, { merge: true });
+                    } catch (err) {
+                        console.warn('UID claim cloud sync warning:', err);
+                    }
+                }
 
                 document.getElementById('modeSwitcherPill').style.display = 'flex';
                 updateModeButtons();
@@ -1243,7 +1299,7 @@
                 .replace(/>/g, '&gt;');
         }
 
-        // Compress image cleanly so page opens fast and stays well under cloud document limits
+        // Compress image cleanly so page opens fast and stays well under cloud & local storage limits
         function compressImageFile(file, maxWidth, quality) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -1274,10 +1330,13 @@
             const statusEl = document.getElementById(key === 'backgroundPhoto' ? 'bgPhotoStatus' : 'partnerPhotoStatus');
             statusEl.textContent = 'Compressing...';
             try {
-                const maxDim = key === 'backgroundPhoto' ? 720 : 240;
-                const qual = key === 'backgroundPhoto' ? 0.65 : 0.75;
+                const maxDim = key === 'backgroundPhoto' ? 680 : 220;
+                const qual = key === 'backgroundPhoto' ? 0.62 : 0.72;
                 const dataUrl = await compressImageFile(file, maxDim, qual);
                 draftConfig[key] = dataUrl;
+                CONFIG[key] = dataUrl;
+                saveLocalConfig(CONFIG);
+                applyConfigToUI();
                 statusEl.textContent = 'Ready ✓';
             } catch (err) {
                 statusEl.textContent = 'Failed';
@@ -1288,8 +1347,11 @@
             const file = event.target.files && event.target.files[0];
             if (!file) return;
             try {
-                const dataUrl = await compressImageFile(file, 160, 0.72);
+                const dataUrl = await compressImageFile(file, 150, 0.7);
                 draftConfig.songs[idx].photo = dataUrl;
+                CONFIG.songs[idx].photo = dataUrl;
+                saveLocalConfig(CONFIG);
+                applyConfigToUI();
                 const preview = document.getElementById(`editSongPreview-${idx}`);
                 if (preview) {
                     preview.src = dataUrl;
@@ -1423,10 +1485,13 @@
             }
 
             CONFIG = JSON.parse(JSON.stringify(draftConfig));
+            const savedLocally = saveLocalConfig(CONFIG);
             applyConfigToUI();
 
             if (!db || !profileDocRef || !currentUser) {
-                statusEl.textContent = 'Saved locally in preview!';
+                statusEl.textContent = savedLocally
+                    ? 'Saved permanently on this device ✓'
+                    : 'Saved in preview (clip size too large for browser storage)';
                 return;
             }
 
