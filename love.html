@@ -8,10 +8,10 @@
         /* Theme Tokens: Adaptive Liquid Neumorphism over Winter Snow Background */
         :root {
             --bg-base: #0b1628;
-            --bg-overlay-top: rgba(6, 15, 32, 0.24);
-            --bg-overlay-bottom: rgba(6, 15, 32, 0.56);
-            --neu-surface: rgba(255, 255, 255, 0.13);
-            --neu-surface-strong: rgba(255, 255, 255, 0.20);
+            --bg-overlay-top: rgba(6, 15, 32, 0.12);
+            --bg-overlay-bottom: rgba(6, 15, 32, 0.28);
+            --neu-surface: rgba(255, 255, 255, 0.05);
+            --neu-surface-strong: rgba(255, 255, 255, 0.08);
             --neu-border: rgba(255, 255, 255, 0.34);
             --neu-shadow-dark: rgba(4, 10, 22, 0.55);
             --neu-shadow-light: rgba(255, 255, 255, 0.22);
@@ -24,10 +24,10 @@
         @media (prefers-color-scheme: light) {
             :root {
                 --bg-base: #dcecf8;
-                --bg-overlay-top: rgba(235, 246, 255, 0.22);
-                --bg-overlay-bottom: rgba(180, 212, 238, 0.42);
-                --neu-surface: rgba(255, 255, 255, 0.36);
-                --neu-surface-strong: rgba(255, 255, 255, 0.50);
+                --bg-overlay-top: rgba(235, 246, 255, 0.08);
+                --bg-overlay-bottom: rgba(180, 212, 238, 0.18);
+                --neu-surface: rgba(255, 255, 255, 0.06);
+                --neu-surface-strong: rgba(255, 255, 255, 0.10);
                 --neu-border: rgba(255, 255, 255, 0.65);
                 --neu-shadow-dark: rgba(112, 145, 178, 0.30);
                 --neu-shadow-light: rgba(255, 255, 255, 0.85);
@@ -106,8 +106,8 @@
             text-transform: uppercase;
             color: var(--text-primary);
             background: var(--neu-surface-strong);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             border: 1px solid var(--neu-border);
             box-shadow:
                 6px 6px 14px var(--neu-shadow-dark),
@@ -133,8 +133,8 @@
             padding: 6px 12px;
             border-radius: 999px;
             background: var(--neu-surface-strong);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             border: 1px solid var(--accent-frost);
             box-shadow: 0 0 16px var(--accent-glow);
             font-size: 11px;
@@ -176,8 +176,8 @@
             padding: 32px 24px;
             border-radius: 32px;
             background: var(--neu-surface);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             border: 1px solid var(--neu-border);
             box-shadow:
                 14px 14px 28px var(--neu-shadow-dark),
@@ -247,8 +247,8 @@
             transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
             line-height: 1.5;
             background: var(--neu-surface);
-            backdrop-filter: blur(11px);
-            -webkit-backdrop-filter: blur(11px);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             min-height: 670px;
             padding: 28px 22px 24px 22px;
             border-radius: 28px;
@@ -314,21 +314,25 @@
 
         .card-title {
             font-size: 20px;
+            font-weight: 800;
             color: var(--text-primary);
             text-align: center;
-            margin: 0 0 11px 0;
+            margin: 0 0 12px 0;
             text-shadow: 0 2px 14px var(--accent-glow);
         }
 
         /* Strictly 4 lines of text inside card */
         .four-lines-box {
-            background: var(--neu-surface-strong);
+            background: var(--neu-surface);
+            backdrop-filter: blur(4px) saturate(140%);
+            -webkit-backdrop-filter: blur(4px) saturate(140%);
             border: 1px solid var(--neu-border);
             border-radius: 18px;
-            padding: 10px 14px;
+            padding: 12px 16px;
             box-shadow:
-                inset 4px 4px 10px var(--neu-shadow-dark),
-                inset -4px -4px 10px var(--neu-shadow-light);
+                inset 5px 5px 12px var(--neu-shadow-dark),
+                inset -4px -4px 10px rgba(255, 255, 255, 0.75),
+                0 1px 1px rgba(255, 255, 255, 0.35);
             text-align: center;
         }
 
@@ -342,19 +346,30 @@
             text-overflow: ellipsis;
         }
 
+        /* Timer box styled to match the song pill design */
         .love-timer {
-            margin-top: 11px;
-            padding: 8px 14px;
-            background: var(--neu-surface);
-            border-radius: 15px;
+            margin: 12px auto 0 auto;
+            width: 100%;
+            max-width: 300px;
+            min-height: 40px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 12.5px;
-            color: var(--text-secondary);
+            font-weight: 700;
+            color: var(--text-primary);
             text-align: center;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.4px;
+            background: var(--neu-surface-strong);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             border: 1px solid var(--neu-border);
             box-shadow:
-                4px 4px 10px var(--neu-shadow-dark),
-                -3px -3px 8px var(--neu-shadow-light);
+                5px 5px 12px var(--neu-shadow-dark),
+                -4px -4px 10px var(--neu-shadow-light),
+                inset 0 1px 1px rgba(255, 255, 255, 0.45);
         }
 
         /* 5 Song Cards with circular photo & pill badge */
@@ -431,8 +446,8 @@
             align-items: center;
             gap: 7px;
             background: var(--neu-surface-strong);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             border: 1px solid var(--neu-border);
             box-shadow:
                 5px 5px 12px var(--neu-shadow-dark),
@@ -442,16 +457,13 @@
         }
 
         .song-card.playing .song-pill {
-            border-color: var(--accent-frost);
-            box-shadow:
-                0 0 16px var(--accent-glow),
-                inset 2px 2px 6px var(--neu-shadow-dark);
+            background: var(--neu-surface-strong);
         }
 
         .song-play-btn {
-            width: 23px;
-            height: 23px;
-            min-width: 23px;
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
             border-radius: 50%;
             border: 1px solid var(--neu-border);
             background: var(--neu-surface);
@@ -462,6 +474,38 @@
             justify-content: center;
             cursor: pointer;
             padding: 0;
+            position: relative;
+        }
+
+        .song-progress-ring {
+            position: absolute;
+            inset: -2px;
+            width: calc(100% + 4px);
+            height: calc(100% + 4px);
+            transform: rotate(-90deg);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .song-card.playing .song-progress-ring {
+            opacity: 1;
+        }
+
+        .song-progress-track {
+            fill: none;
+            stroke: rgba(148, 163, 184, 0.35);
+            stroke-width: 2.3;
+        }
+
+        .song-progress-fill {
+            fill: none;
+            stroke: #8b5cf6;
+            stroke-width: 2.3;
+            stroke-linecap: round;
+            stroke-dasharray: 69.115;
+            stroke-dashoffset: 69.115;
+            transition: stroke-dashoffset 0.12s linear;
         }
 
         .song-meta {
@@ -1404,6 +1448,34 @@
         const clipPlayer = document.getElementById('clipPlayer');
         const songListEl = document.getElementById('songList');
         let activeSongIdx = -1;
+        const RING_CIRCUMFERENCE = 2 * Math.PI * 11;
+
+        function resetSongProgressRing(card) {
+            if (!card) return;
+            const ringFill = card.querySelector('.song-progress-fill');
+            if (ringFill) {
+                ringFill.style.strokeDashoffset = `${RING_CIRCUMFERENCE}`;
+            }
+        }
+
+        function updateActiveSongProgress() {
+            if (activeSongIdx < 0) return;
+            const activeSong = CONFIG.songs[activeSongIdx];
+            const card = activeSong ? document.getElementById(activeSong.id) : null;
+            if (!card) return;
+            const ringFill = card.querySelector('.song-progress-fill');
+            if (!ringFill) return;
+
+            const duration = clipPlayer.duration;
+            const currentTime = clipPlayer.currentTime;
+            if (duration && isFinite(duration) && duration > 0) {
+                const progress = Math.min(1, Math.max(0, currentTime / duration));
+                ringFill.style.strokeDashoffset = `${RING_CIRCUMFERENCE * (1 - progress)}`;
+            }
+        }
+
+        clipPlayer.addEventListener('timeupdate', updateActiveSongProgress);
+        clipPlayer.addEventListener('loadedmetadata', updateActiveSongProgress);
 
         function stopSongClip() {
             try {
@@ -1415,8 +1487,12 @@
                 const prevCard = prevSong ? document.getElementById(prevSong.id) : null;
                 if (prevCard) {
                     prevCard.classList.remove('playing');
+                    resetSongProgressRing(prevCard);
                     const btn = prevCard.querySelector('.song-play-btn');
-                    if (btn) btn.textContent = '▶';
+                    if (btn) {
+                        const iconSpan = btn.querySelector('.song-btn-icon');
+                        if (iconSpan) iconSpan.textContent = '▶';
+                    }
                 }
             }
             activeSongIdx = -1;
@@ -1437,8 +1513,12 @@
             const card = document.getElementById(song.id);
             if (card) {
                 card.classList.add('playing');
+                resetSongProgressRing(card);
                 const btn = card.querySelector('.song-play-btn');
-                if (btn) btn.textContent = '❚❚';
+                if (btn) {
+                    const iconSpan = btn.querySelector('.song-btn-icon');
+                    if (iconSpan) iconSpan.textContent = '❚❚';
+                }
             }
 
             clipPlayer.loop = true;
@@ -1491,7 +1571,32 @@
                 btn.type = 'button';
                 btn.className = 'song-play-btn';
                 btn.setAttribute('aria-label', `Play ${song.title}`);
-                btn.textContent = '▶';
+
+                const iconSpan = document.createElement('span');
+                iconSpan.className = 'song-btn-icon';
+                iconSpan.textContent = '▶';
+                btn.appendChild(iconSpan);
+
+                const svgNS = 'http://www.w3.org/2000/svg';
+                const ringSvg = document.createElementNS(svgNS, 'svg');
+                ringSvg.setAttribute('class', 'song-progress-ring');
+                ringSvg.setAttribute('viewBox', '0 0 26 26');
+
+                const trackCircle = document.createElementNS(svgNS, 'circle');
+                trackCircle.setAttribute('class', 'song-progress-track');
+                trackCircle.setAttribute('cx', '13');
+                trackCircle.setAttribute('cy', '13');
+                trackCircle.setAttribute('r', '11');
+
+                const fillCircle = document.createElementNS(svgNS, 'circle');
+                fillCircle.setAttribute('class', 'song-progress-fill');
+                fillCircle.setAttribute('cx', '13');
+                fillCircle.setAttribute('cy', '13');
+                fillCircle.setAttribute('r', '11');
+
+                ringSvg.appendChild(trackCircle);
+                ringSvg.appendChild(fillCircle);
+                btn.appendChild(ringSvg);
 
                 const meta = document.createElement('div');
                 meta.className = 'song-meta';
